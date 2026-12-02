@@ -35,7 +35,7 @@ export default function Projects() {
         {/* Projects Cards Grid */}
         <div className="projects-grid">
           {projectsList.map((project, idx) => (
-            <article key={idx} className="project-card reveal-element">
+            <article key={idx} className="project-card">
               {/* Card Header displaying thumbnail or placeholder initials */}
               <div className="project-card-header">
                 {project.image ? (

@@ -33,15 +33,15 @@ export default function About() {
 
             {/* Stat Cards */}
             <div className="about-stats">
-              <div className="stat-box reveal-element reveal-delay-1">
+              <div className="stat-box">
                 <div className="stat-number">5+</div>
                 <div className="stat-label">Years Senior Dev Experience</div>
               </div>
-              <div className="stat-box reveal-element reveal-delay-2">
+              <div className="stat-box">
                 <div className="stat-number">100+</div>
                 <div className="stat-label">Students & Mentees Guided</div>
               </div>
-              <div className="stat-box reveal-element reveal-delay-3">
+              <div className="stat-box">
                 <div className="stat-number">3 Pillars</div>
                 <div className="stat-label">What · How · Why to Learn</div>
               </div>
@@ -63,3 +63,4 @@ export default function About() {
     </section>
   );
 }
+

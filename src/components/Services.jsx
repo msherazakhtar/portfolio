@@ -87,7 +87,7 @@ export default function Services() {
         {/* Services Cards Grid */}
         <div className="services-grid">
           {servicesList.map((service) => (
-            <div key={service.id} className="service-card reveal-element">
+            <div key={service.id} className="service-card">
               <div className="service-number">{service.id}</div>
               <div className="service-icon-wrapper">{service.icon}</div>
               <div className="service-info">

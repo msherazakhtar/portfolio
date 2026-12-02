@@ -1,8 +1,27 @@
-import React from 'react';
-import InteractiveCanvas from './InteractiveCanvas';
+import React, { useState } from 'react';
 import './Hero.css';
 
 export default function Hero() {
+  const [fallenNotes, setFallenNotes] = useState([]);
+  const [notePositions] = useState(() => {
+    const slots = [0, 1, 2, 3];
+    for (let index = slots.length - 1; index > 0; index--) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      [slots[index], slots[swap]] = [slots[swap], slots[index]];
+    }
+    return slots.map((slot, index) => ({
+      slot,
+      curl: Math.random() > 0.5 ? 'left' : 'right',
+      style: {
+        '--note-x': `${6 + Math.random() * 4}%`,
+        '--note-y': `${12 + Math.random() * 10}%`,
+        '--note-tilt': `${Math.random() * 8 - 4}deg`,
+        '--note-delay': `${index * 0.18}s`,
+        '--curl-size': `${16 + Math.random() * 12}px`,
+        order: slot,
+      },
+    }));
+  });
   const handleScrollTo = (e, target) => {
     e.preventDefault();
     const element = document.getElementById(target);
@@ -65,11 +84,6 @@ export default function Hero() {
 
   return (
     <section id="home" className="hero-section section-white">
-      {/* Full width Canvas Background */}
-      <div className="hero-canvas-background">
-        <InteractiveCanvas />
-      </div>
-
       {/* Social Sidebar fixed to screen (desktop only) */}
       <div className="social-sidebar">
         {socials.map((social) => (
@@ -87,6 +101,30 @@ export default function Hero() {
       </div>
 
       <div className="container">
+        <div className="hero-notes" aria-label="Learning reminders">
+          {[
+            ['Start small.', 'Build something real.'],
+            ['Ask why.', 'Then learn how.'],
+            ['Stuck ≠ failing.', 'Debug. Learn. Repeat.'],
+            ['Your next step?', 'Progress over perfection.'],
+          ].map(([title, message], index) => (
+            <div
+              className={`hero-note hero-note-${index + 1} note-slot-${notePositions[index].slot} curl-${notePositions[index].curl}${fallenNotes.includes(index) ? ' note-fallen' : ''}`}
+              style={notePositions[index].style}
+              key={title}
+            >
+              <button
+                type="button"
+                className="hero-note-pin"
+                aria-label={`Unpin note: ${title}`}
+                disabled={fallenNotes.includes(index)}
+                onClick={() => setFallenNotes(current => [...current, index])}
+              />
+              <strong>{title}</strong>
+              <span>{message}</span>
+            </div>
+          ))}
+        </div>
         {/* Centered Hero Details */}
         <div className="hero-content reveal-element">
           {/* Social Proof Pill */}
@@ -110,7 +148,7 @@ export default function Hero() {
             </div>
             <div className="social-proof-content">
               <span className="proof-star">★</span>
-              <span className="proof-text">Mentoring 100+ Students & Graduates</span>
+              <span className="proof-text">Mentored 100+ Students & Graduates</span>
               <span className="proof-divider">|</span>
               <span className="proof-sub">Founder @ Featstack</span>
             </div>
@@ -148,9 +186,9 @@ export default function Hero() {
             </div>
           </div>
 
-          <p className="hero-tagline">
+          {/* <p className="hero-tagline">
             Empowering students, beginners, and fresh graduates to break into IT & Computer Science. I cut through the noise to answer the 3 fundamental questions: What to learn, How to master it, and Why it matters in production.
-          </p>
+          </p> */}
 
           <div className="hero-ctas">
             <a

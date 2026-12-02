@@ -9,10 +9,12 @@ import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import useScrollReveal from './hooks/useScrollReveal';
+import useBadgeMorph from './hooks/useBadgeMorph';
 
 export default function App() {
   // Activate scroll-triggered fade-up reveal animations
   useScrollReveal();
+  useBadgeMorph();
 
   return (
     <>

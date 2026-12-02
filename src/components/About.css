@@ -28,13 +28,13 @@
 
 .reveal-card-3d {
   opacity: 0;
-  transform: translateY(40px) rotateY(-18deg) rotateX(10deg);
+  transform: translateY(40px);
   transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-card-3d.revealed {
   opacity: 1;
-  transform: translateY(0) rotateY(0) rotateX(0);
+  transform: translateY(0);
 }
 
 .about-monogram-card {
@@ -64,7 +64,7 @@
 }
 
 .about-monogram-card:hover {
-  transform: translateY(-8px) rotateX(6deg) rotateY(-6deg);
+  transform: translateY(-8px);
   box-shadow: 0 25px 50px -12px rgba(30, 58, 170, 0.35);
 }
 

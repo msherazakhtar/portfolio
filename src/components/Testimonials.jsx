@@ -1,7 +1,40 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import './Testimonials.css';
 
 export default function Testimonials() {
+  const sectionRef = useRef(null);
+  useEffect(() => {
+    const section = sectionRef.current;
+    const cards = [...section.querySelectorAll('.testimonial-card')];
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame;
+    const update = () => {
+      frame = null;
+      const distance = Math.max(1, section.offsetHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / distance));
+      cards.forEach((card, index) => {
+        const arrival = index === 0 ? 1 : Math.max(0, Math.min(1, progress * cards.length - index + 0.4));
+        const eased = arrival * arrival * (3 - 2 * arrival);
+        const angle = [-3, 2, -1, -4][index];
+        card.style.transform = motion.matches ? '' :
+          `translateY(${(1 - eased) * (window.innerHeight + 100)}px) rotate(${angle + (1 - eased) * 8}deg)`;
+        card.style.opacity = motion.matches ? '' : String(Math.min(1, arrival * 4));
+      });
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    motion.addEventListener('change', schedule);
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      motion.removeEventListener('change', schedule);
+    };
+  }, []);
   const feedbackList = [
     {
       name: 'Wasi Haider',
@@ -26,12 +59,12 @@ export default function Testimonials() {
   ];
 
   return (
-    <section id="testimonials" className="testimonials-section section-deep-blue">
-      <div className="container">
+    <section id="testimonials" ref={sectionRef} className="testimonials-section">
+      <div className="container testimonials-stage">
         {/* Header Title */}
-        <div className="testimonials-header reveal-element">
+        <div className="testimonials-header">
           <h2 className="testimonials-title">Mentorship Impact & Stories</h2>
-          <p style={{ marginTop: '12px', color: 'rgba(255, 255, 255, 0.85)', fontSize: '1rem' }}>
+          <p className="testimonials-subtitle">
             Real feedback from students, working developers, and university faculty transformed through structured guidance.
           </p>
         </div>
@@ -39,7 +72,7 @@ export default function Testimonials() {
         {/* Testimonials Grid/Scroll */}
         <div className="testimonials-grid">
           {feedbackList.map((item, idx) => (
-            <div key={idx} className="testimonial-card reveal-element">
+            <div key={idx} className="testimonial-card" style={{ zIndex: idx + 1 }}>
               <blockquote className="testimonial-quote">
                 "{item.quote}"
               </blockquote>

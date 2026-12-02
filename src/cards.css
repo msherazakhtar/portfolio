@@ -1,0 +1,44 @@
+/* Shared rounded card surfaces and soft brand colors. */
+:is(.about-monogram-card, .stat-box, .service-card, .project-card,
+    .vertical-reel-card, .contact-box, .contact-success-card, .testimonial-card) {
+  border-radius: 16px;
+}
+
+.about-monogram-card::before,
+.about-profile-img {
+  border-radius: inherit;
+}
+
+:is(.about-monogram-card, .stat-box, .service-card, .project-card,
+    .vertical-reel-card, .contact-box, .contact-success-card) {
+  --card-tint: var(--color-deep-blue);
+  background-color: color-mix(in srgb, var(--card-tint) 8%, var(--color-white));
+  border-color: color-mix(in srgb, var(--card-tint) 18%, var(--color-white));
+}
+
+:is(.stat-box, .service-card, .project-card, .vertical-reel-card, .contact-box):nth-child(4n + 2) {
+  --card-tint: var(--color-vibrant-orange);
+}
+
+:is(.stat-box, .service-card, .project-card, .vertical-reel-card, .contact-box):nth-child(4n + 3) {
+  --card-tint: var(--color-deep-purple);
+}
+
+:is(.stat-box, .service-card, .project-card, .vertical-reel-card, .contact-box):nth-child(4n + 4) {
+  --card-tint: var(--color-charcoal-gray);
+}
+
+.project-card-header {
+  background-color: transparent;
+  border-bottom-color: color-mix(in srgb, var(--card-tint) 18%, var(--color-white));
+}
+
+:is(.service-card, .contact-box):hover {
+  background-color: color-mix(in srgb, var(--card-tint) 12%, var(--color-white));
+}
+
+/* Frame image cards without covering their photographs or captions. */
+:is(.vertical-reel-card, .about-monogram-card) {
+  outline: 5px solid color-mix(in srgb, var(--card-tint) 12%, var(--color-white));
+  outline-offset: 0;
+}
