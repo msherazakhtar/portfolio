@@ -1,8 +1,16 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import './Hero.css';
 
 export default function Hero() {
+  const audienceWords = ['Engineers', 'Graduates', 'Developers', 'Creators'];
+  const [audienceIndex, setAudienceIndex] = useState(0);
   const [fallenNotes, setFallenNotes] = useState([]);
+  React.useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setAudienceIndex(current => (current + 1) % audienceWords.length);
+    }, 2400);
+    return () => window.clearInterval(intervalId);
+  }, []);
   const [notePositions] = useState(() => {
     const slots = [0, 1, 2, 3];
     for (let index = slots.length - 1; index > 0; index--) {
@@ -105,7 +113,7 @@ export default function Hero() {
           {[
             ['Start small.', 'Build something real.'],
             ['Ask why.', 'Then learn how.'],
-            ['Stuck ≠ failing.', 'Debug. Learn. Repeat.'],
+            ['Stuck \u2260 failing.', 'Debug. Learn. Repeat.'],
             ['Your next step?', 'Progress over perfection.'],
           ].map(([title, message], index) => (
             <div
@@ -129,37 +137,27 @@ export default function Hero() {
         <div className="hero-content reveal-element">
           {/* Social Proof Pill */}
           <div className="hero-social-proof-pill">
-            <div className="avatar-stack">
-              <div className="avatar-circle avatar-c1">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
-                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                </svg>
-              </div>
-              <div className="avatar-circle avatar-c2">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
-                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                </svg>
-              </div>
-              <div className="avatar-circle avatar-c3">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
-                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                </svg>
-              </div>
+            <div className="hero-proof-mentorship">
+              <strong className="hero-proof-count">100+</strong>
+              <span className="hero-proof-caption">Students &amp; graduates<span>mentored</span></span>
             </div>
-            <div className="social-proof-content">
-              <span className="proof-star">★</span>
-              <span className="proof-text">Mentored 100+ Students & Graduates</span>
-              <span className="proof-divider">|</span>
-              <span className="proof-sub">Founder @ Featstack</span>
+            <div className="hero-proof-founder">
+              <span>Founder at</span>
+              <strong>Featstack</strong>
             </div>
           </div>
-          
           <h1 className="hero-title">
-            Guiding Future <span className="highlight-orange">Engineers</span> to Real-World Impact
+            <span className="hero-title-lead">
+              <span>Guiding Future</span>
+              <span className={`hero-audience-word audience-${audienceIndex}`}>
+                <span key={audienceWords[audienceIndex]}>{audienceWords[audienceIndex]}</span>
+              </span>
+            </span>
+            <span className="hero-title-result">to Real-World Impact</span>
           </h1>
 
-          {/* The What · How · Why 3-Step Visual Flow */}
-          <div className="hero-pillars-flow">
+          {/* The What Â· How Â· Why 3-Step Visual Flow */}
+          {/* <div className="hero-pillars-flow">
             <div className="pillar-step-badge pillar-what">
               <span className="pillar-num">1</span>
               <span className="pillar-label">What to Learn</span>
@@ -184,7 +182,7 @@ export default function Hero() {
               <span className="pillar-num">3</span>
               <span className="pillar-label">Why It Matters</span>
             </div>
-          </div>
+          </div> */}
 
           {/* <p className="hero-tagline">
             Empowering students, beginners, and fresh graduates to break into IT & Computer Science. I cut through the noise to answer the 3 fundamental questions: What to learn, How to master it, and Why it matters in production.
@@ -227,3 +225,4 @@ export default function Hero() {
     </section>
   );
 }
+
