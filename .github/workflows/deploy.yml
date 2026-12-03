@@ -59,6 +59,19 @@ jobs:
         # The FTP account is scoped to the site's public_html directory.
         server-dir: ./
         log-level: standard
+        
+    - name: Debug FTP layout
+      env:
+        FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      run: |
+        echo "--- FTP root ---"
+        curl --silent --show-error --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" || true
+        echo "--- public_html ---"
+        curl --silent --show-error --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/public_html/" || true
+        echo "--- domains ---"
+        curl --silent --show-error --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/domains/" || true
 
     - name: Verify uploaded revision
       env:
