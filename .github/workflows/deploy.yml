@@ -56,10 +56,9 @@ jobs:
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
         local-dir: ./dist/
-        # The FTP account is scoped to the site's public_html directory.
-        server-dir: ./
+        server-dir: /public_html/
         log-level: standard
-        
+
     - name: Debug FTP layout
       env:
         FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -79,12 +78,12 @@ jobs:
         FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
         FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       run: |
-        remote_revision=$(curl --fail --silent --show-error --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/deploy-revision.txt")
+        remote_revision=$(curl --fail --silent --show-error --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/public_html/deploy-revision.txt")
         if [ "$remote_revision" != "$GITHUB_SHA" ]; then
-          echo "Deployment verification failed: FTP root does not contain this commit's revision."
+          echo "Deployment verification failed: public_html does not contain this commit's revision."
           exit 1
         fi
-
+        
     - name: Verify public website revision
       run: |
         echo "Checking whether the deployed file is visible at the domain root."
