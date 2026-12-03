@@ -1,6 +1,7 @@
 name: Deploy Portfolio
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main # Triggers build & deploy on every push to the main branch
@@ -56,6 +57,7 @@ jobs:
 
     - name: Verify public website revision
       run: |
+        echo "Checking whether the deployed file is visible at the domain root."
         for attempt in 1 2 3 4 5; do
           public_revision=$(curl --fail --silent --show-error --location --max-time 20 \
             --header 'Cache-Control: no-cache' \
@@ -64,7 +66,12 @@ jobs:
             echo "The public website is serving this revision."
             exit 0
           fi
-          sleep 12
+          if [ "$attempt" -lt 5 ]; then sleep 12; fi
         done
+        nested_revision=$(curl --fail --silent --show-error --location --max-time 20 \
+          "https://sherazakhtarmalik.com/public_html/deploy-revision.txt?revision=$GITHUB_SHA" || true)
+        if [ "$nested_revision" = "$GITHUB_SHA" ]; then
+          echo "The revision is under /public_html/ on the public site. The FTP account points one directory too deep."
+        fi
         echo "Deployment verification failed: the public website is not serving this revision. Check Hostinger's website document root, domain routing, and cache."
         exit 1
