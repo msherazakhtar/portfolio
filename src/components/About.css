@@ -40,7 +40,7 @@
 .about-monogram-card {
   width: 100%;
   max-width: 340px;
-  background-color: var(--color-deep-blue);
+  background-color: color-mix(in srgb, var(--color-deep-blue) 10%, white);
   border-radius: 6px;
   display: flex;
   align-items: center;
@@ -57,7 +57,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid color-mix(in srgb, var(--color-deep-blue) 18%, white);
   border-radius: 6px;
   z-index: 2;
   pointer-events: none;

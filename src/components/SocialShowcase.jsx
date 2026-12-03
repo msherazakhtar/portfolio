@@ -6,29 +6,29 @@ export default function SocialShowcase() {
     {
       id: 'reel-1',
       tag: 'Career Journey',
-      title: 'From Fresh IT Graduate to Senior Backend Engineer & Founder',
-      desc: 'The real-world roadmap of going from an entry-level IT student to a Senior Backend Engineer, Technical Team Lead, and Startup Founder.',
-      link: 'https://www.instagram.com/evolvewithsheraz/reel/Dd_Tz6MMTey/',
-      image: '/reels/reel-1.jpg',
-      badge: 'Viral Story'
+      title: 'From Unskilled Student to Technical Team Lead',
+      desc: 'My journey from sixth-semester student to technical team lead.',
+      link: 'https://www.instagram.com/evolvewithsheraz/reel/Df4hVYDMAlP/',
+      image: '/reels/reel1.png',
+      badge: 'Career Story'
     },
     {
       id: 'reel-2',
-      tag: 'What to Learn',
-      title: 'Top 10 Best Career Options for CS/IT Students',
-      desc: 'A deep-dive breakdown into high-growth, high-paying tech domains so you can pick the right path with clarity and avoid tutorial fatigue.',
-      link: 'https://www.instagram.com/evolvewithsheraz/reel/DeGwnG9MdlF/',
-      image: '/reels/reel-2.jpg',
-      badge: 'Top Pick'
+      tag: 'Internship Advice',
+      title: "Why You Can't Get an Internship",
+      desc: 'Practical advice on improving your chances of getting an internship.',
+      link: 'https://www.instagram.com/evolvewithsheraz/reel/DeOGxNQMjAU/',
+      image: '/reels/reel2.png',
+      badge: 'Career Tips'
     },
     {
       id: 'reel-3',
-      tag: 'Job Hunt Strategy',
-      title: '5 Things for a Job Hunt Headstart as a Fresh Graduate',
-      desc: '5 high-leverage habits that set you apart from hundreds of generic applicant resumes and help you land top engineering roles.',
-      link: 'https://www.instagram.com/evolvewithsheraz/reel/DeBkRG7Mcs0/',
-      image: '/reels/reel-3.jpg',
-      badge: 'Actionable'
+      tag: 'What to Learn',
+      title: 'Top 10 Career Paths for CS/IT Students',
+      desc: 'A breakdown of career paths for CS and IT students.',
+      link: 'https://www.instagram.com/evolvewithsheraz/reel/DeGwnG9MdlF/',
+      image: '/reels/reel3.png',
+      badge: 'Career Paths'
     }
   ];
 
@@ -73,52 +73,24 @@ export default function SocialShowcase() {
                   className="reel-background-img"
                   loading="lazy"
                 />
-                <div className="reel-gradient-overlay"></div>
               </div>
 
-              {/* Reel Header Info */}
+              {/* Creator profile */}
               <div className="reel-top-bar">
-                <span className="reel-tag-pill">{reel.tag}</span>
-                <div className="reel-badge-icon" title="Instagram Reel">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </div>
-              </div>
-
-              {/* Play Button Overlay in center */}
-              <div className="reel-center-play">
-                <div className="reel-play-btn">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                  </svg>
-                </div>
-              </div>
-
-              {/* Bottom Reel UI Layer */}
-              <div className="reel-bottom-ui">
-                {/* Creator Handle */}
                 <div className="reel-creator-row">
-                  <img src="/profile.png" alt="Sheraz Akhtar" className="reel-creator-avatar" />
+                  <img src="/profile.png" alt="" className="reel-creator-avatar" />
                   <span className="reel-creator-handle">@evolvewithsheraz</span>
-                  <span className="reel-highlight-badge">{reel.badge}</span>
-                </div>
-
-                {/* Caption / Topic Title */}
-                <h3 className="reel-ui-caption">{reel.title}</h3>
-                {/* <p className="reel-ui-desc">{reel.desc}</p> */}
-
-                {/* Action CTA Link */}
-                <div className="reel-ui-action">
-                  {/* <span>Watch on Instagram</span> */}
-                  {/* <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg> */}
                 </div>
               </div>
+
+              <div className="reel-center-play" aria-hidden="true">
+                <span className="reel-play-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="7 4 20 12 7 20 7 4" />
+                  </svg>
+                </span>
+              </div>
+
             </a>
           ))}
         </div>

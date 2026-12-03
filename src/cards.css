@@ -42,3 +42,47 @@
   outline: 5px solid color-mix(in srgb, var(--card-tint) 12%, var(--color-white));
   outline-offset: 0;
 }
+
+.vertical-reel-card { outline: none; border-color: transparent; }
+
+.about-monogram-card {
+  background: linear-gradient(115deg, #fff3df, #e7efff, #f1e7ff, #fff3df);
+  background-size: 300% 300%;
+  border: 1px solid rgb(255 255 255 / 85%);
+  outline-color: #e9e8f5;
+  box-shadow: 0 10px 30px -15px rgb(30 58 170 / 20%);
+  backdrop-filter: blur(14px);
+  animation: portrait-background 8s ease-in-out infinite;
+}
+
+.about-monogram-card::before {
+  border-color: rgb(255 255 255 / 75%);
+  box-shadow: inset 0 0 26px rgb(255 255 255 / 25%);
+}
+
+.about-monogram-card:hover {
+  box-shadow: 0 10px 30px -15px rgb(30 58 170 / 20%);
+}
+
+@keyframes portrait-background {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.about-card-badge {
+  background: rgb(255 248 233 / 88%);
+  color: var(--color-deep-blue);
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgb(30 58 170 / 12%);
+  backdrop-filter: blur(10px);
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-monogram-card { animation: none; }
+}

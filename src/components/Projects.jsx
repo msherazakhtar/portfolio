@@ -39,7 +39,7 @@ export default function Projects() {
               {/* Card Header displaying thumbnail or placeholder initials */}
               <div className="project-card-header">
                 {project.image ? (
-                  <img src={project.image} alt={project.name} className="project-thumbnail" />
+                  <img src={project.image} alt={project.name} className={`project-thumbnail${project.initials === 'BB' ? ' project-thumbnail-barabar' : ''}`} />
                 ) : (
                   <span className="project-placeholder-text">{project.initials}</span>
                 )}

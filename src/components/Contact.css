@@ -1,6 +1,6 @@
 .contact-section {
   position: relative;
-  background-color: var(--color-white);
+  background: linear-gradient(145deg, #fff 0%, #f7f8fd 100%);
   border-top: 1px solid var(--color-border-subtle);
 }
 
@@ -8,6 +8,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 48px;
+  align-items: start;
 }
 
 @media (min-width: 1024px) {
@@ -53,35 +54,54 @@
 
 .contact-box {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 20px;
   padding: 24px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-deep-blue) 18%, white);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-deep-blue) 8%, white);
+  box-shadow: 0 5px 14px rgb(30 58 138 / 5%);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .contact-box:hover {
-  border-color: rgba(30, 58, 170, 0.2);
-  transform: translateX(4px);
-  background-color: var(--color-soft-blue-tint);
+  border-color: color-mix(in srgb, var(--color-deep-blue) 28%, white);
+  transform: translateY(-3px);
+  background-color: color-mix(in srgb, var(--color-deep-blue) 11%, white);
 }
 
+.contact-box:nth-child(2) {
+  background: #fff3e9;
+  border-color: #f6ddc9;
+}
+.contact-box:nth-child(2):hover { background: #ffefe1; border-color: #efc9aa; }
+
 .contact-box-icon {
-  background-color: rgba(30, 58, 170, 0.06);
+  background: color-mix(in srgb, var(--color-deep-blue) 8%, white);
   color: var(--color-deep-blue);
-  width: 48px;
-  height: 48px;
-  border-radius: 4px;
+  width: 54px;
+  height: 54px;
+  border: 1px solid color-mix(in srgb, var(--color-deep-blue) 16%, white);
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 85%);
 }
 
+.contact-box:nth-child(2) .contact-box-icon {
+  background: #fff2e8;
+  border-color: #f8d8bf;
+  color: #c6530b;
+}
+
+.contact-box-icon svg { width: 28px; height: 28px; stroke-width: 1.8; }
+
 .contact-box:hover .contact-box-icon {
-  background-color: var(--color-vibrant-orange);
-  color: var(--color-white);
+  background-color: color-mix(in srgb, var(--color-deep-blue) 14%, white);
+  color: var(--color-deep-blue);
+  box-shadow: 0 8px 18px rgb(30 58 170 / 12%), inset 0 1px 0 rgb(255 255 255 / 85%);
   transition: all 0.3s ease;
 }
 
@@ -105,11 +125,32 @@
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-deep-blue);
+  overflow-wrap: anywhere;
 }
 
 /* Right Contact Form */
 .contact-form-container {
-  background-color: var(--color-white);
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid #e2e6f0;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 78%);
+  box-shadow: 0 12px 32px rgb(30 58 138 / 7%);
+  backdrop-filter: blur(10px);
+}
+
+.contact-form-container .form-control {
+  border: 1px solid #d7ddeb;
+  border-radius: 12px;
+  background: #fbfcff;
+}
+.contact-form-container .form-control:focus {
+  border-color: #9aaedc;
+  box-shadow: 0 0 0 4px rgb(30 58 138 / 8%);
+}
+.contact-form-container .form-label { letter-spacing: 0.035em; }
+.contact-form-container .btn-filled-orange {
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgb(249 115 22 / 18%);
 }
 
 .form-row-note {
@@ -152,6 +193,27 @@
   font-size: 1rem;
   color: var(--color-charcoal-gray);
   line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .contact-grid { gap: 32px; }
+  .contact-title { font-size: clamp(2rem, 9vw, 2.5rem); }
+  .contact-desc { margin-bottom: 24px; font-size: 0.95rem; }
+  .contact-details { gap: 14px; }
+  .contact-box { gap: 14px; padding: 18px 16px; }
+  .contact-box-value { font-size: 0.88rem; }
+  .contact-form-container { padding: 20px 16px; border-radius: 16px; }
+  .contact-form-container .form-control { padding: 13px 12px; font-size: 0.95rem; }
+  .contact-form-container textarea.form-control { min-height: 150px; }
+  .form-row-note { font-size: 0.78rem; }
+}
+
+@media (max-width: 380px) {
+  .contact-grid { gap: 26px; }
+  .contact-box { gap: 10px; padding: 15px 12px; }
+  .contact-box-icon { width: 46px; height: 46px; border-radius: 15px; }
+  .contact-box-value { font-size: 0.8rem; }
+  .contact-form-container { padding: 18px 12px; }
 }
 
 @keyframes fadeIn {

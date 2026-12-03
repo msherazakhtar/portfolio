@@ -10,7 +10,7 @@ export default function About() {
           <div className="about-card-container reveal-element reveal-card-3d">
             <div className="about-monogram-card">
               <div className="about-card-badge label-tag">Technical Team lead @ Featstack</div>
-              <img src="/profile.png" alt="Sheraz Akhtar" className="about-profile-img" />
+              <img src="/profile-no-bg.png" alt="Sheraz Akhtar" className="about-profile-img" />
             </div>
           </div>
 

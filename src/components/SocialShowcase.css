@@ -84,6 +84,12 @@
 }
 
 /* Vertical Reel Card — Phone Proportions */
+@property --reel-border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .vertical-reel-card {
   position: relative;
   width: 100%;
@@ -96,16 +102,26 @@
   flex-direction: column;
   justify-content: space-between;
   text-decoration: none;
-  background-color: #0F172A;
+  background: linear-gradient(#0f172a, #0f172a) padding-box,
+    conic-gradient(from var(--reel-border-angle), #dce7fa, #f9dbc9, #ead9f8, #dce7fa) border-box;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 5px solid transparent;
+  animation: reel-border-loop 7s linear infinite;
   transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes reel-border-loop {
+  to { --reel-border-angle: 360deg; }
 }
 
 .vertical-reel-card:hover {
   transform: translateY(-10px);
   box-shadow: 0 22px 45px rgba(30, 58, 170, 0.25);
-  border-color: rgba(249, 115, 22, 0.6);
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vertical-reel-card { animation: none; }
 }
 
 /* Background Media & Gradients */
@@ -123,24 +139,6 @@
   object-fit: cover;
   object-position: center top;
   display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.vertical-reel-card:hover .reel-background-img {
-  transform: scale(1.06);
-}
-
-.reel-gradient-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(15, 23, 42, 0.6) 0%,
-    rgba(15, 23, 42, 0.15) 25%,
-    rgba(15, 23, 42, 0.5) 55%,
-    rgba(15, 23, 42, 0.95) 100%
-  );
-  pointer-events: none;
 }
 
 /* Top Bar */
@@ -154,19 +152,19 @@
 }
 
 .reel-tag-pill {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 248, 233, 0.94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  color: #ffffff;
+  color: var(--color-deep-blue);
   padding: 4px 12px;
   font-family: var(--font-subtitles);
   font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  text-shadow: none;
 }
 
 .reel-badge-icon {
@@ -183,9 +181,10 @@
   color: #ffffff;
 }
 
-/* Center Play Button */
+/* Soft play control over each reel thumbnail. */
 .reel-center-play {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 3;
   display: flex;
   align-items: center;
@@ -194,25 +193,23 @@
 }
 
 .reel-play-btn {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--color-deep-blue);
+  width: 54px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding-left: 3px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 50%;
+  color: var(--color-deep-blue);
+  background: #fff8e9;
+  border: 1px solid rgb(255 255 255 / 85%);
+  box-shadow: 0 5px 18px rgb(15 23 42 / 18%);
+  transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
 .vertical-reel-card:hover .reel-play-btn {
-  transform: scale(1.15);
-  background: var(--color-vibrant-orange);
-  color: #ffffff;
+  transform: scale(1.08);
+  background: #f2eafa;
 }
 
 /* Bottom UI Layer */
@@ -229,7 +226,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
 
 .reel-creator-avatar {
@@ -250,15 +247,15 @@
 }
 
 .reel-highlight-badge {
-  background: rgba(249, 115, 22, 0.9);
-  color: #ffffff;
+  background: #f2eafa;
+  color: var(--color-deep-purple);
   font-family: var(--font-subtitles);
   font-size: 0.625rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
+  padding: 3px 8px;
+  border-radius: 9999px;
 }
 
 .reel-ui-caption {

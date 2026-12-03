@@ -93,19 +93,38 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 48px;
-  height: 48px;
-  background-color: var(--color-soft-gray);
+  min-width: 54px;
+  height: 54px;
+  background: color-mix(in srgb, var(--color-deep-blue) 8%, white);
   color: var(--color-deep-blue);
-  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--color-deep-blue) 16%, white);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 85%);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   flex-shrink: 0;
 }
 
+.service-icon-wrapper svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.8;
+}
+
+.service-card:nth-child(3n + 2) .service-icon-wrapper {
+  background: #fff2e8;
+  border-color: #f8d8bf;
+  color: #c6530b;
+}
+
+.service-card:nth-child(3n) .service-icon-wrapper {
+  background: #f2eafe;
+  border-color: #dfcef9;
+  color: var(--color-deep-purple);
+}
+
 .service-card:hover .service-icon-wrapper {
-  background-color: var(--color-vibrant-orange);
-  color: var(--color-white);
-  transform: scale(1.08);
+  transform: translateY(-3px) rotate(-4deg);
+  box-shadow: 0 8px 18px rgb(30 58 170 / 12%), inset 0 1px 0 rgb(255 255 255 / 85%);
 }
 
 /* Service Info */

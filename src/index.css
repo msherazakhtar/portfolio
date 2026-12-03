@@ -32,6 +32,11 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -268,6 +273,8 @@ textarea.form-control {
   resize: vertical;
   min-height: 140px;
 }
+
+#contact .form-control:focus { border-bottom-width: 1px; }
 
 /* Sticky navigation updates */
 .header-scrolled {

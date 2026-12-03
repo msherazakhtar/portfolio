@@ -1,7 +1,35 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './Footer.css';
 
 export default function Footer() {
+  const [fallenNotes, setFallenNotes] = useState([]);
+  const [notesVisible, setNotesVisible] = useState(false);
+  const footerBottomRef = useRef(null);
+  const careerWords = ['Grow', 'Evolve', 'Excel'];
+  const [careerWordIndex, setCareerWordIndex] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCareerWordIndex(index => (index + 1) % careerWords.length);
+    }, 2400);
+    return () => window.clearInterval(timer);
+  }, []);
+  useEffect(() => {
+    const footerBottomElement = footerBottomRef.current;
+    if (!footerBottomElement || !('IntersectionObserver' in window)) {
+      setNotesVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNotesVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+
+    observer.observe(footerBottomElement);
+    return () => observer.disconnect();
+  }, []);
   const handleScrollTo = (e, target) => {
     e.preventDefault();
     const element = document.getElementById(target);
@@ -73,51 +101,30 @@ const socials = [
 
   return (
     <footer className="footer-section">
-      <div className="footer-grid">
-        {/* Left Column Brand */}
-        <div className="footer-brand">
-          <h3>Sheraz Akhtar<span>.</span></h3>
-          <p className="footer-brand-tagline">
-            Empowering future software engineers with clarity on what, how, and why to learn.
-          </p>
-        </div>
-
-        {/* Center Navigation Links */}
-        <div className="footer-links">
-          <h4 className="footer-links-title">Navigate</h4>
-          <ul className="footer-links-list">
-            {links.map((link) => (
-              <li key={link.target} className="footer-link-item">
-                <a href={`#${link.target}`} onClick={(e) => handleScrollTo(e, link.target)}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Right Social Links */}
-        <div className="footer-socials">
-          <h4 className="footer-links-title">Connect</h4>
-          <div className="footer-socials-list">
-            {socials.map((social) => (
-              <a
-                key={social.name}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn"
-                title={social.name}
-              >
-                {social.svg}
-              </a>
-            ))}
-          </div>
-        </div>
+      <div className="footer-invitation">
+        <p className="footer-eyebrow">For students, graduates &amp; builders</p>
+        <h2>Ready to <span className={`footer-career-word footer-career-word-${careerWordIndex}`}><span key={careerWords[careerWordIndex]}>{careerWords[careerWordIndex]}</span></span><br />in your career?</h2>
+        <a href="#contact" onClick={(e) => handleScrollTo(e, 'contact')} className="footer-cta">
+          Let’s talk
+          <svg className="footer-cta-arrow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
+        </a>
       </div>
-
+      <div className={`footer-notes${notesVisible ? ' notes-visible' : ''}`} aria-label="Career reminders">
+        {[
+          ['Keep learning.', 'Small steps build momentum.'],
+          ['Build with purpose.', 'Turn practice into real work.'],
+          ['Your next step?', 'Let’s figure it out together.'],
+        ].map(([title, message], index) => (
+          <div key={title} className={`footer-note footer-note-${index + 1}${fallenNotes.includes(index) ? ' note-fallen' : ''}`} style={{ '--note-delay': `${index * 0.18}s` }}>
+            <button type="button" className="footer-note-pin" aria-label={`Unpin note: ${title}`} disabled={fallenNotes.includes(index)} onClick={() => setFallenNotes(current => [...current, index])} />
+            <strong>{title}</strong><span>{message}</span>
+          </div>
+        ))}
+      </div>
       {/* Copyright Line */}
-      <div className="footer-bottom">
+      <div ref={footerBottomRef} className="footer-bottom">
         <p className="footer-copy">
           © 2026 Sheraz Akhtar · Senior Developer, Mentor & Founder @ Featstack.
         </p>

@@ -10,10 +10,11 @@ export default function Testimonials() {
     let frame;
     const update = () => {
       frame = null;
+      const sectionTop = section.getBoundingClientRect().top;
       const distance = Math.max(1, section.offsetHeight - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / distance));
+      const progress = Math.max(0, Math.min(1, -sectionTop / distance));
       cards.forEach((card, index) => {
-        const arrival = index === 0 ? 1 : Math.max(0, Math.min(1, progress * cards.length - index + 0.4));
+        const arrival = Math.max(0, Math.min(1, progress * (cards.length + 1) - index - 0.35));
         const eased = arrival * arrival * (3 - 2 * arrival);
         const angle = [-3, 2, -1, -4][index];
         card.style.transform = motion.matches ? '' :
