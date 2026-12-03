@@ -32,6 +32,23 @@ jobs:
     - name: Add deployment marker
       run: printf '%s\n' "$GITHUB_SHA" > dist/deploy-revision.txt
 
+    - name: Check FTP server setting
+      env:
+        FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      run: |
+        if [ -z "$FTP_SERVER" ]; then
+          echo "FTP_SERVER is empty. Set it to the FTP hostname or IP shown in Hostinger FTP Accounts."
+          exit 1
+        fi
+        if [[ "$FTP_SERVER" == *://* || "$FTP_SERVER" == */* || "$FTP_SERVER" == *:* || "$FTP_SERVER" == *[[:space:]]* ]]; then
+          echo "FTP_SERVER must contain only a hostname or IP address, with no protocol, port, path, or spaces."
+          exit 1
+        fi
+        if ! getent ahosts "$FTP_SERVER" > /dev/null; then
+          echo "FTP_SERVER does not resolve in DNS. Copy the FTP hostname or IP from this website's Hostinger FTP Accounts page."
+          exit 1
+        fi
+
     - name: Sync files to Hostinger
       uses: SamKirkland/FTP-Deploy-Action@v4.3.5
       with:
