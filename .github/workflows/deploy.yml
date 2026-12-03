@@ -28,6 +28,9 @@ jobs:
         # Injects your Web3Forms key securely during the build phase
         VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
 
+    - name: Add deployment marker
+      run: printf '%s\n' "$GITHUB_SHA" > dist/deploy-revision.txt
+
     - name: Sync files to Hostinger
       uses: SamKirkland/FTP-Deploy-Action@v4.3.5
       with:
@@ -35,4 +38,18 @@ jobs:
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
         local-dir: ./dist/
-        server-dir: ./public_html/ # Adjust if Hostinger FTP root points directly inside public_html
+        # The FTP account is scoped to the site's public_html directory.
+        server-dir: ./
+        log-level: standard
+
+    - name: Verify uploaded revision
+      env:
+        FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      run: |
+        remote_revision=$(curl --fail --silent --show-error --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/deploy-revision.txt")
+        if [ "$remote_revision" != "$GITHUB_SHA" ]; then
+          echo "Deployment verification failed: FTP root does not contain this commit's revision."
+          exit 1
+        fi
