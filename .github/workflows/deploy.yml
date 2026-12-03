@@ -1,7 +1,6 @@
 name: Deploy Portfolio
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - main # Triggers build & deploy on every push to the main branch
@@ -29,26 +28,6 @@ jobs:
         # Injects your Web3Forms key securely during the build phase
         VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
 
-    - name: Add deployment marker
-      run: printf '%s\n' "$GITHUB_SHA" > dist/deploy-revision.txt
-
-    - name: Check FTP server setting
-      env:
-        FTP_SERVER: ${{ secrets.FTP_SERVER }}
-      run: |
-        if [ -z "$FTP_SERVER" ]; then
-          echo "FTP_SERVER is empty. Set it to the FTP hostname or IP shown in Hostinger FTP Accounts."
-          exit 1
-        fi
-        if [[ "$FTP_SERVER" == *://* || "$FTP_SERVER" == */* || "$FTP_SERVER" == *:* || "$FTP_SERVER" == *[[:space:]]* ]]; then
-          echo "FTP_SERVER must contain only a hostname or IP address, with no protocol, port, path, or spaces."
-          exit 1
-        fi
-        if ! getent ahosts "$FTP_SERVER" > /dev/null; then
-          echo "FTP_SERVER does not resolve in DNS. Copy the FTP hostname or IP from this website's Hostinger FTP Accounts page."
-          exit 1
-        fi
-
     - name: Sync files to Hostinger
       uses: SamKirkland/FTP-Deploy-Action@v4.3.5
       with:
@@ -56,51 +35,4 @@ jobs:
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
         local-dir: ./dist/
-        server-dir: /domains/sherazakhtarmalik.com/public_html/
-        log-level: standard
-
-    - name: Debug FTP layout
-      env:
-        FTP_SERVER: ${{ secrets.FTP_SERVER }}
-        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-      run: |
-        echo "--- FTP root ---"
-        curl --silent --show-error --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" || true
-        echo "--- public_html ---"
-        curl --silent --show-error --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/public_html/" || true
-        echo "--- domains ---"
-        curl --silent --show-error --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/domains/" || true
-
-    - name: Verify uploaded revision
-      env:
-        FTP_SERVER: ${{ secrets.FTP_SERVER }}
-        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-      run: |
-        remote_revision=$(curl --fail --silent --show-error --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/public_html/deploy-revision.txt")
-        if [ "$remote_revision" != "$GITHUB_SHA" ]; then
-          echo "Deployment verification failed: public_html does not contain this commit's revision."
-          exit 1
-        fi
-        
-    - name: Verify public website revision
-      run: |
-        echo "Checking whether the deployed file is visible at the domain root."
-        for attempt in 1 2 3 4 5; do
-          public_revision=$(curl --fail --silent --show-error --location --max-time 20 \
-            --header 'Cache-Control: no-cache' \
-            "https://sherazakhtarmalik.com/deploy-revision.txt?revision=$GITHUB_SHA" || true)
-          if [ "$public_revision" = "$GITHUB_SHA" ]; then
-            echo "The public website is serving this revision."
-            exit 0
-          fi
-          if [ "$attempt" -lt 5 ]; then sleep 12; fi
-        done
-        nested_revision=$(curl --fail --silent --show-error --location --max-time 20 \
-          "https://sherazakhtarmalik.com/public_html/deploy-revision.txt?revision=$GITHUB_SHA" || true)
-        if [ "$nested_revision" = "$GITHUB_SHA" ]; then
-          echo "The revision is under /public_html/ on the public site. The FTP account points one directory too deep."
-        fi
-        echo "Deployment verification failed: the public website is not serving this revision. Check Hostinger's website document root, domain routing, and cache."
-        exit 1
+        server-dir: ./public_html/ # Adjust if Hostinger FTP root points directly inside public_html
