@@ -53,3 +53,18 @@ jobs:
           echo "Deployment verification failed: FTP root does not contain this commit's revision."
           exit 1
         fi
+
+    - name: Verify public website revision
+      run: |
+        for attempt in 1 2 3 4 5; do
+          public_revision=$(curl --fail --silent --show-error --location --max-time 20 \
+            --header 'Cache-Control: no-cache' \
+            "https://sherazakhtarmalik.com/deploy-revision.txt?revision=$GITHUB_SHA" || true)
+          if [ "$public_revision" = "$GITHUB_SHA" ]; then
+            echo "The public website is serving this revision."
+            exit 0
+          fi
+          sleep 12
+        done
+        echo "Deployment verification failed: the public website is not serving this revision. Check Hostinger's website document root, domain routing, and cache."
+        exit 1
