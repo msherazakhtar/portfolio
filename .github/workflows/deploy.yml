@@ -56,7 +56,7 @@ jobs:
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
         local-dir: ./dist/
-        server-dir: /public_html/
+        server-dir: /domains/sherazakhtarmalik.com/public_html/
         log-level: standard
 
     - name: Debug FTP layout
@@ -72,18 +72,18 @@ jobs:
         echo "--- domains ---"
         curl --silent --show-error --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/domains/" || true
 
-    # - name: Verify uploaded revision
-    #   env:
-    #     FTP_SERVER: ${{ secrets.FTP_SERVER }}
-    #     FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-    #     FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-    #   run: |
-    #     remote_revision=$(curl --fail --silent --show-error --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/public_html/deploy-revision.txt")
-    #     if [ "$remote_revision" != "$GITHUB_SHA" ]; then
-    #       echo "Deployment verification failed: public_html does not contain this commit's revision."
-    #       exit 1
-    #     fi
-
+    - name: Verify uploaded revision
+      env:
+        FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      run: |
+        remote_revision=$(curl --fail --silent --show-error --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/public_html/deploy-revision.txt")
+        if [ "$remote_revision" != "$GITHUB_SHA" ]; then
+          echo "Deployment verification failed: public_html does not contain this commit's revision."
+          exit 1
+        fi
+        
     - name: Verify public website revision
       run: |
         echo "Checking whether the deployed file is visible at the domain root."
